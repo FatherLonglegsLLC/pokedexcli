@@ -1,11 +1,11 @@
 package main
 
 type locations struct {
-	Count int `json:"count"`
-	Next *string `json:"next"`
+	Count    int     `json:"count"`
+	Next     *string `json:"next"`
 	Previous *string `json:"previous"`
-	Results []struct {
+	Results  []struct {
 		Name string `json:"name"`
-		Url string `json:"url"`
+		Url  string `json:"url"`
 	} `json:"results"`
 }

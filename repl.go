@@ -1,45 +1,45 @@
 package main
+
 import (
-	"strings"
 	"bufio"
-	"os"
 	"fmt"
+	"os"
+	"strings"
 )
 
 type config struct {
 	commands map[string]cliCommand
-	next *string
+	next     *string
 	previous *string
 }
 
-
 type cliCommand struct {
-	name		string
-	description	string
-	callback	func(*config) error  
+	name        string
+	description string
+	callback    func(*config) error
 }
 
 func getCommands() map[string]cliCommand {
 	return map[string]cliCommand{
 		"exit": {
-			name:		"exit",
+			name:        "exit",
 			description: "Exit the Pokedex",
-			callback:	commandExit,
+			callback:    commandExit,
 		},
 		"help": {
-			name:		"help",
+			name:        "help",
 			description: "Displays a help message",
-			callback: 	commandHelp,
+			callback:    commandHelp,
 		},
 		"map": {
-			name: "map",
+			name:        "map",
 			description: "Shows next 20 map locations",
-			callback:	commandMap,
+			callback:    commandMap,
 		},
 		"mapb": {
-			name:	"mapb",
+			name:        "mapb",
 			description: "Shows previous 20 map locations",
-			callback:	commandMapb,
+			callback:    commandMapb,
 		},
 	}
 }
@@ -47,7 +47,7 @@ func getCommands() map[string]cliCommand {
 func cleanInput(text string) []string {
 	output := strings.ToLower(text)
 	words := strings.Fields(output)
-	return words 
+	return words
 }
 
 func startRepl(cfg *config) {
@@ -59,7 +59,7 @@ func startRepl(cfg *config) {
 		scanner.Scan()
 		text := scanner.Text()
 		words := cleanInput(text)
-		if len(words) == 0{
+		if len(words) == 0 {
 			continue
 		}
 		input := words[0]
