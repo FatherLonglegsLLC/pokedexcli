@@ -5,18 +5,21 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"github.com/nateex/pokedexcli/internal/pokecache"
 )
 
 type config struct {
 	commands map[string]cliCommand
 	next     *string
 	previous *string
+	cache *pokecache.Cache
+	caught map[string]pokemon 
 }
 
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, ...string) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -40,6 +43,16 @@ func getCommands() map[string]cliCommand {
 			name:        "mapb",
 			description: "Shows previous 20 map locations",
 			callback:    commandMapb,
+		},
+		"explore": {
+			name:		"explore",
+			description: "Display the names of all Pokemon found in area",
+			callback:	commandExplore,
+		},
+		"catch": {
+			name:		"catch",
+			description: "Catch a Pokemon",
+			callback:	commandCatch,
 		},
 	}
 }
@@ -68,7 +81,12 @@ func startRepl(cfg *config) {
 			fmt.Println("Unknown command")
 			continue
 		}
-		err := command.callback(cfg)
+		args := []string{}
+		if len(words) > 1 {
+			args = words[1:]
+		}
+
+		err := command.callback(cfg, args...)
 		if err != nil {
 			fmt.Println(err)
 		}
