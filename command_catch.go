@@ -45,7 +45,7 @@ func commandCatch(cfg *config, details ...string) error {
 		fmt.Printf("%s is beyond your skills\n", name)
 	}
 
-	fmt.Printf("Throwing a ball at %s\n", name)
+	//fmt.Printf("Throwing a ball at %s\n", name)
 	roll := rand.Intn(300) + 1
 	if roll > target.BaseXP {
 		cfg.caught[name] = target
